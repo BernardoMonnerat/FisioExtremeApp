@@ -1,0 +1,2 @@
+{{-- Símbolo provisório. Trocar pelo logo oficial quando a clínica autorizar. --}}
+<span class="marca"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="var(--m1, #1f70e6)"/><circle cx="25" cy="12" r="4.6" fill="var(--m3, #bcd8ff)"/><path d="M10 20c8 5 20 5 29-2M25 22c0 8-5 11-11 18M24 29c5 2 8 5 10 11" fill="none" stroke="var(--m2, #fff)" stroke-width="5" stroke-linecap="round"/></svg>{{ config('clinica.nome') }}</span>

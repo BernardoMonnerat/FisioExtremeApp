@@ -1,0 +1,1 @@
+<nav class="abas" aria-label="Seu corpo">@foreach (['corpo' => 'Onde dói', 'medir' => 'Movimento', 'jornada' => 'Evolução'] as $u => $t)<a href="/app/{{ $u }}" @if (request()->segment(2) === $u) aria-current="page" @endif>{{ $t }}</a>@endforeach</nav>

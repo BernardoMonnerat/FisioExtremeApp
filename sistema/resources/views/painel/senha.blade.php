@@ -1,0 +1,1 @@
+@if (session('senha'))<section class="cartao pilha" style="margin-bottom:14px"><h2>Acesso ao app</h2><p>Entregue para {{ $c->primeiro() }}: e-mail <b>{{ $c->user->email }}</b> e senha <b style="font-size:20px">{{ session('senha') }}</b>. Ela aparece só agora.</p></section>@endif

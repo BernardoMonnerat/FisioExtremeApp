@@ -1,0 +1,5 @@
+<div class="pilha" data-chave="vaga-{{ $v->id }}-{{ $v->estado }}">
+<p><b>{{ ucfirst($v->inicio->translatedFormat('D, d/m')) }} às {{ $v->inicio->format('H:i') }}</b><br>{{ $v->servico->nome }} com {{ $v->profissional->primeiro() }}</p>
+@if ($v->estado === 'reservada')<p><b>{{ $v->cliente->nome() }}</b> aceitou a vaga.</p><div class="linha"><form method="post" action="/painel/vagas/{{ $v->id }}/confirmar">@csrf<button class="bt bt-forte bt-p">Confirmar encaixe</button></form><form method="post" action="/painel/vagas/{{ $v->id }}/liberar">@csrf<button class="bt bt-leve bt-p">Não confirmar</button></form></div>
+@else @php($esp = $v->ofertas->where('estado', 'oferecida'))<p class="suave">{{ $esp->isNotEmpty() ? 'Oferecida para '.$esp->map(fn ($o) => $o->cliente->primeiro())->join(', ', ' e ').'. Esperando resposta.' : 'Ninguém da lista espera por este horário.' }}</p><div><form method="post" action="/painel/vagas/{{ $v->id }}/procurar">@csrf<button class="bt bt-leve bt-p">Procurar na lista</button></form></div>@endif
+</div>

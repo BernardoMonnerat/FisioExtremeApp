@@ -1,0 +1,1 @@
+data-desenho="{{ $x->desenho }}" data-nome="{{ mb_strtolower($x->nome.' '.$x->grupo.' '.$x->posicao) }}" data-grupo="{{ $x->grupo }}" data-nivel="{{ $x->nivel }}"

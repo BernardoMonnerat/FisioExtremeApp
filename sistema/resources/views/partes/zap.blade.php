@@ -1,0 +1,1 @@
+@if ($tel)<a class="bt bt-agua bt-p" href="https://wa.me/55{{ preg_replace('/\D/', '', $tel) }}?text={{ rawurlencode($texto) }}" target="_blank" rel="noopener">@include('partes.icone', ['n' => 'message-circle'])WhatsApp</a>@endif<button type="button" class="bt bt-leve bt-p" data-copia="{{ $texto }}">@include('partes.icone', ['n' => 'copy'])<span>Copiar mensagem</span></button>

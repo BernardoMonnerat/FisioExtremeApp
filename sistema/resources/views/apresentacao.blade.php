@@ -1,0 +1,9 @@
+<!doctype html><html lang="pt-BR"><head>@include('partes.cabeca')<title>Fisio Xtreme | Demonstração</title>
+<style>
+body{height:100dvh;display:grid;grid-template-rows:auto 1fr;background:linear-gradient(165deg,#1b6ae2,#3a8ffc);color:#fff;overflow:hidden}header{display:flex;align-items:center;gap:18px;padding:10px 20px;flex-wrap:wrap}header ol{display:flex;gap:8px 22px;flex:1;flex-wrap:wrap;font-size:15px;color:#fff}header ol b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#fff;color:#1154b8;margin-right:4px}
+main{display:grid;grid-template-columns:390px 1fr;gap:20px;padding:4px 20px 18px;min-height:0}.fone{border:9px solid #000;border-radius:46px;overflow:hidden;background:#000;min-height:0}.tela{border-radius:20px;overflow:hidden;min-height:0}iframe{border:0;width:100%;height:100%;display:block;background:var(--azul-50)}
+@media(max-width:1000px){body{height:auto;overflow:auto}main{grid-template-columns:1fr}.fone{height:780px;max-width:390px;margin:auto;width:100%}.tela{height:780px}}
+</style></head><body>
+<header class="sobre-azul">@include('partes.marca')<ol><li><b>1</b> No painel, desmarque o horário das 17:00</li><li><b>2</b> No celular, aceite a vaga que surgiu</li><li><b>3</b> Faça o treino e toque em "Senti dor"</li><li><b>4</b> No painel, abra o Radar</li></ol>
+<form method="post" action="/demo/reiniciar">@csrf<button class="bt bt-vidro bt-p">@include('partes.icone', ['n' => 'rotate-ccw'])Recomeçar do zero</button></form><a class="bt bt-vidro bt-p" href="/">Sair</a></header>
+<main><div class="fone"><iframe src="/app" title="Celular do cliente" allow="autoplay; screen-wake-lock"></iframe></div><div class="tela"><iframe src="/painel" title="Painel da clínica" allow="camera; microphone; autoplay"></iframe></div></main></body></html>

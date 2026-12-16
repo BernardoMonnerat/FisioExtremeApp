@@ -1,0 +1,4 @@
+# Cópias antigas, só neste computador
+/copia-*/
+.env
+*.log

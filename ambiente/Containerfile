@@ -1,0 +1,7 @@
+FROM docker.io/library/php:8.4-cli
+RUN apt-get update && apt-get install -y --no-install-recommends unzip git libicu-dev libzip-dev \
+ && docker-php-ext-install pdo_mysql intl zip \
+ && rm -rf /var/lib/apt/lists/*
+RUN printf 'upload_max_filesize=80M\npost_max_size=85M\nmemory_limit=256M\ndate.timezone=America/Sao_Paulo\n' > /usr/local/etc/php/conf.d/fisio.ini
+COPY --from=docker.io/library/composer:2 /usr/bin/composer /usr/bin/composer
+WORKDIR /app

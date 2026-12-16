@@ -1,0 +1,12 @@
+@extends('impressos.base')
+@section('titulo', 'Relatório de '.$c->nome())
+@section('papel')
+@php($feitas = $agenda->where('estado', 'concluido'))
+<div><h1>Relatório de acompanhamento</h1><p class="suave">{{ $c->nome() }}{{ $c->nascimento ? ', '.$c->nascimento->age.' anos' : '' }}. Emitido em {{ now()->format('d/m/Y') }}.</p></div>
+<section class="pilha"><h2>Motivo e objetivo</h2><p>{{ $c->queixa ?: 'Queixa não registrada.' }}</p><p>Objetivo: {{ $c->objetivo ?: 'não registrado.' }}</p>@if ($c->restricoes)<p>Cuidados: {{ $c->restricoes }}</p>@endif</section>
+<section class="pilha"><h2>Acompanhamento</h2><p>{{ $feitas->isEmpty() ? 'Nenhuma sessão concluída.' : $feitas->count().' '.($feitas->count() === 1 ? 'sessão concluída' : 'sessões concluídas').' entre '.$feitas->last()->inicio->format('d/m/Y').' e '.$feitas->first()->inicio->format('d/m/Y').'.' }} {{ $treinos->count() ? $treinos->count().' '.($treinos->count() === 1 ? 'treino registrado' : 'treinos registrados').' em casa.' : '' }}</p></section>
+@if ($dores->isNotEmpty() || $medidas->isNotEmpty())<section class="pilha"><h2>Evolução</h2><table><thead><tr><th>O que foi medido</th><th>Primeira</th><th>Última</th></tr></thead><tbody>@foreach ($dores->groupBy('regiao') as $r => $g)<tr><td>Dor: {{ config("clinica.regioes.$r") }} (0 a 10)</td><td>{{ $g->last()->nota }}, em {{ $g->last()->created_at->format('d/m') }}</td><td>{{ $g->first()->nota }}, em {{ $g->first()->created_at->format('d/m') }}</td></tr>@endforeach @foreach ($medidas->groupBy(fn ($m) => $m->movimento.'_'.$m->lado) as $g)<tr><td>{{ config('clinica.movimentos.'.$g[0]->movimento.'.nome') }}, lado {{ $g[0]->lado === 'd' ? 'direito' : 'esquerdo' }} (graus)</td><td>{{ $g->last()->graus }}°, em {{ $g->last()->created_at->format('d/m') }}</td><td>{{ $g->first()->graus }}°, em {{ $g->first()->created_at->format('d/m') }}</td></tr>@endforeach</tbody></table><p class="suave pequeno">Notas e medidas informadas pela própria pessoa, em casa, pelo aplicativo.</p></section>@endif
+@if ($evolucoes->isNotEmpty())<section class="pilha"><h2>Sessões registradas</h2>@foreach ($evolucoes->take(6) as $e)<p><b>{{ $e->created_at->format('d/m/Y') }}</b><br>{{ $e->texto }}</p>@endforeach</section>@endif
+<section class="pilha"><h2>Parecer</h2><div class="escreve" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Parecer" data-dica="Escreva aqui antes de imprimir. O texto não fica salvo no sistema."></div></section>
+<div class="ass">{{ $quem->name }}<br><span class="suave">{{ $quem->registro }}</span></div>
+@endsection
